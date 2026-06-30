@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Repaso · 10° English Written Test I Period</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root{
+    --ink:#1f2421;
+    --paper:#f6f1e4;
+    --teal:#1d5c52;
+    --teal-deep:#11332e;
+    --mustard:#d99a2b;
+    --rust:#b5502f;
+    --line:#d8cdb0;
+    --card:#fffdf6;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    line-height:1.5;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px 80px;}
+
+  header.hero{
+    background:var(--teal-deep);
+    color:var(--paper);
+    padding:56px 24px 64px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 26px);
+    pointer-events:none;
+  }
+  .hero-inner{max-width:880px;margin:0 auto;position:relative;}
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    letter-spacing:.08em;
+    color:var(--mustard);
+    text-transform:uppercase;
+    margin:0 0 14px;
+  }
+  h1.title{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:clamp(34px,6vw,54px);
+    margin:0 0 12px;
+    line-height:1.05;
+  }
+  .hero p.sub{
+    max-width:560px;
+    color:#cfe3dd;
+    font-size:16px;
+    margin:0 0 26px;
+  }
+  .stamp-row{display:flex;gap:10px;flex-wrap:wrap;}
+  .stamp{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    border:1px solid rgba(255,255,255,.35);
+    padding:6px 12px;
+    border-radius:100px;
+    color:#e7e1cf;
+  }
+
+  nav.toc{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:-28px auto 40px;
+    max-width:880px;
+    padding:0 24px;
+    position:relative;
+    z-index:2;
+  }
+  nav.toc a{
+    background:var(--card);
+    border:1px solid var(--line);
+    color:var(--teal-deep);
+    text-decoration:none;
+    font-size:13px;
+    font-weight:600;
+    padding:9px 14px;
+    border-radius:8px;
+    box-shadow:0 2px 0 var(--line);
+  }
+  nav.toc a:hover{background:var(--mustard);color:var(--teal-deep);}
+
+  section{margin:48px 0;}
+  .sec-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:10px;
+    margin-bottom:22px;
+  }
+  .sec-num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    background:var(--teal);
+    color:var(--paper);
+    padding:3px 8px;
+    border-radius:5px;
+  }
+  h2{
+    font-family:'Fraunces', serif;
+    font-size:28px;
+    margin:0;
+    font-weight:700;
+  }
+  h3{
+    font-family:'Fraunces', serif;
+    font-size:19px;
+    margin:0 0 10px;
+    color:var(--teal-deep);
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:20px 22px;
+    margin-bottom:16px;
+  }
+
+  /* Vocabulary grid */
+  .vocab-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:14px;
+  }
+  .vocab-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:4px solid var(--teal);
+    border-radius:6px;
+    padding:14px 16px;
+  }
+  .vocab-card .word{
+    font-weight:700;
+    color:var(--teal-deep);
+    font-size:15px;
+  }
+  .vocab-card .def{
+    font-size:13.5px;
+    color:#4a4a42;
+    margin-top:4px;
+  }
+
+  /* will vs going to table */
+  table.gram{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  table.gram th{
+    background:var(--teal-deep);
+    color:var(--paper);
+    text-align:left;
+    padding:12px 14px;
+    font-size:13px;
+    font-family:'JetBrains Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:.03em;
+  }
+  table.gram td{
+    padding:12px 14px;
+    border-top:1px solid var(--line);
+    font-size:14.5px;
+    vertical-align:top;
+  }
+  table.gram tr:nth-child(odd) td{background:#fbf7ea;}
+  .tag{
+    display:inline-block;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    background:var(--mustard);
+    color:var(--teal-deep);
+    padding:2px 7px;
+    border-radius:4px;
+    margin-right:6px;
+  }
+
+  /* practice quiz */
+  .quiz-item{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:14px 16px;
+    margin-bottom:10px;
+    font-size:15px;
+  }
+  .quiz-item .num{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--rust);
+    font-weight:600;
+    margin-right:6px;
+  }
+  .blank-input{
+    border:none;
+    border-bottom:2px dotted var(--teal);
+    background:transparent;
+    font-family:'Space Grotesk', sans-serif;
+    font-size:15px;
+    padding:2px 6px;
+    width:160px;
+    color:var(--teal-deep);
+  }
+  .blank-input:focus{outline:none;border-bottom-color:var(--rust);}
+  details.answer{
+    margin-top:6px;
+    font-size:13px;
+  }
+  details.answer summary{
+    cursor:pointer;
+    color:var(--teal);
+    font-weight:600;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+  }
+  details.answer p{margin:6px 0 0;color:#4a4a42;}
+
+  /* job ads */
+  .jobgrid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:16px;
+  }
+  .jobcard{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:16px 18px;
+    border-top:4px solid var(--rust);
+  }
+  .jobcard h4{
+    margin:0 0 4px;
+    font-family:'Fraunces',serif;
+    font-size:16px;
+    color:var(--teal-deep);
+  }
+  .jobcard .biz{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--rust);
+    margin-bottom:8px;
+  }
+  .jobcard ul{
+    margin:8px 0 0;
+    padding-left:18px;
+    font-size:13.5px;
+    color:#4a4a42;
+  }
+  .jobcard .salary{
+    margin-top:8px;
+    font-weight:700;
+    color:var(--teal);
+    font-size:14px;
+  }
+
+  /* CV checklist */
+  .cv-list{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px 24px;
+  }
+  .cv-list div{
+    font-size:14px;
+    padding:8px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .cv-list strong{color:var(--teal-deep);}
+
+  .discuss-list{
+    list-style:none;
+    margin:0; padding:0;
+  }
+  .discuss-list li{
+    padding:10px 0 10px 28px;
+    position:relative;
+    border-bottom:1px solid var(--line);
+    font-size:15px;
+  }
+  .discuss-list li::before{
+    content:"?";
+    position:absolute;left:0;top:9px;
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    color:var(--mustard);
+    font-size:18px;
+  }
+
+  footer{
+    text-align:center;
+    padding:30px 0;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:#8a8470;
+  }
+
+  @media (max-width:560px){
+    .cv-list{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">10° English · Unit 1 — Love What We Do!</p>
+    <h1 class="title">Job Hunt &amp; Future Tense<br>Study Sheet</h1>
+    <p class="sub">Repaso para el examen escrito: vocabulario de trabajo, lectura de anuncios de empleo, el currículum vitae y "will" vs. "be going to".</p>
+    <div class="stamp-row">
+      <span class="stamp">Tuesday · June 30</span>
+      <span class="stamp">Hour 9:20</span>
+      <span class="stamp">Content Unit 1</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#vocab">Vocabulario</a>
+  <a href="#ads">Anuncios de empleo</a>
+  <a href="#cv">El CV / Resume</a>
+  <a href="#grammar">Will vs. Going to</a>
+  <a href="#practice">Práctica</a>
+  <a href="#discuss">Discusión</a>
+</nav>
+
+<div class="wrap">
+
+  <!-- VOCAB -->
+  <section id="vocab">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Vocabulario clave</h2></div>
+    <div class="vocab-grid">
+      <div class="vocab-card"><div class="word">Employer</div><div class="def">Persona u organización que contrata trabajadores.</div></div>
+      <div class="vocab-card"><div class="word">Employee</div><div class="def">Persona que trabaja para una empresa.</div></div>
+      <div class="vocab-card"><div class="word">Internship</div><div class="def">Trabajo temporal para ganar experiencia.</div></div>
+      <div class="vocab-card"><div class="word">Salary</div><div class="def">Pago fijo y regular por un trabajo (mensual/anual).</div></div>
+      <div class="vocab-card"><div class="word">Wage</div><div class="def">Pago basado en las horas trabajadas.</div></div>
+      <div class="vocab-card"><div class="word">Resume / CV</div><div class="def">Documento que resume educación y experiencia.</div></div>
+      <div class="vocab-card"><div class="word">Job Interview</div><div class="def">Reunión para discutir calificaciones para un trabajo.</div></div>
+      <div class="vocab-card"><div class="word">Promotion</div><div class="def">Ascenso a una posición laboral más alta.</div></div>
+      <div class="vocab-card"><div class="word">Benefits</div><div class="def">Beneficios extra que ofrece el trabajo (seguro, vacaciones).</div></div>
+      <div class="vocab-card"><div class="word">Career Path</div><div class="def">Progresión de empleos en un campo elegido.</div></div>
+      <div class="vocab-card"><div class="word">Work-life balance</div><div class="def">Equilibrio entre el trabajo y la vida personal.</div></div>
+      <div class="vocab-card"><div class="word">Burnout</div><div class="def">Agotamiento causado por trabajar demasiado.</div></div>
+      <div class="vocab-card"><div class="word">Overtime</div><div class="def">Horas extra de trabajo más allá del horario regular.</div></div>
+      <div class="vocab-card"><div class="word">Flexibility</div><div class="def">Habilidad de ajustar horarios de trabajo.</div></div>
+      <div class="vocab-card"><div class="word">Remote work</div><div class="def">Trabajar desde casa o fuera de la oficina.</div></div>
+      <div class="vocab-card"><div class="word">Hybrid work</div><div class="def">Mezcla de trabajo desde casa y en la oficina.</div></div>
+      <div class="vocab-card"><div class="word">Time management</div><div class="def">Habilidad de organizar y planear el tiempo eficazmente.</div></div>
+    </div>
+  </section>
+
+  <!-- JOB ADS -->
+  <section id="ads">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Cómo leer anuncios de empleo</h2></div>
+    <p style="font-size:14.5px;color:#4a4a42;margin-top:-8px;">Practica identificando: <strong>salary</strong> (¿por hora o por mes?), <strong>requirements</strong>, y <strong>how to apply</strong>.</p>
+    <div class="jobgrid">
+      <div class="jobcard">
+        <h4>Delivery Driver</h4>
+        <div class="biz">Speedy Eats Food Delivery</div>
+        <ul><li>Pago por hora — bici o vehículo propio</li><li>Horario flexible</li></ul>
+        <div class="salary">$18/hora aprox.</div>
+      </div>
+      <div class="jobcard">
+        <h4>Restaurant Server</h4>
+        <div class="biz">Bella Italia Restaurant</div>
+        <ul><li>Disponer de horario completo o parcial</li><li>Servicio al cliente, trabajo en equipo</li></ul>
+        <div class="salary">Salario por hora + propinas</div>
+      </div>
+      <div class="jobcard">
+        <h4>Office Assistant</h4>
+        <div class="biz">Downtown Business Center</div>
+        <ul><li>Tipo: tiempo completo</li><li>Organización, manejo de horarios</li></ul>
+        <div class="salary">$3,000/mes</div>
+      </div>
+      <div class="jobcard">
+        <h4>Fitness Instructor</h4>
+        <div class="biz">Peak Performance Gym</div>
+        <ul><li>Mayor salario por hora del grupo</li><li>Certificación deseable</li></ul>
+        <div class="salary">Hourly — highest wage</div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px;">
+      <h3>Preguntas tipo examen (basadas en el material)</h3>
+      <ol style="font-size:14.5px;color:#3a3a32;padding-left:20px;">
+        <li>¿Qué trabajo ofrece el salario por hora más alto? → <em>Fitness Instructor – Peak Performance Gym</em></li>
+        <li>¿Qué se requiere para aplicar a Delivery Driver? → <em>Licencia de conducir válida y vehículo confiable</em></li>
+        <li>¿Qué trabajo te permite elegir tu propio horario? → <em>Fitness Instructor / Delivery Driver (flexible)</em></li>
+        <li>¿Dónde trabajarías si no quieres un trabajo de oficina a tiempo completo? → <em>Restaurant Server / Delivery Driver</em></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CV -->
+  <section id="cv">
+    <div class="sec-head"><span class="sec-num">03</span><h2>El Currículum Vitae (CV / Resume)</h2></div>
+    <p style="font-size:14.5px;color:#4a4a42;margin-top:-8px;">Secciones que siempre debes poder completar a partir de un texto descriptivo:</p>
+    <div class="card">
+      <div class="cv-list">
+        <div><strong>Surname / First name</strong> — apellido y nombre</div>
+        <div><strong>Address</strong> — dirección completa</div>
+        <div><strong>Mobile N°</strong> — número de teléfono</div>
+        <div><strong>Email</strong> — correo electrónico</div>
+        <div><strong>Date of birth</strong> — fecha de nacimiento</div>
+        <div><strong>Education</strong> — estudios realizados</div>
+        <div><strong>Qualifications</strong> — habilidades / idiomas</div>
+        <div><strong>Work Experience</strong> — trabajos previos</div>
+        <div><strong>Personal qualities</strong> — cualidades personales</div>
+        <div><strong>References</strong> — contacto de referencia</div>
+      </div>
+    </div>
+    <p style="font-size:13.5px;color:#4a4a42;">Tip: lee el párrafo descriptivo con cuidado y extrae cada dato a su casilla correspondiente — esto es exactamente lo que se evalúa en "Discriminates information... using future tenses" en la rúbrica del examen.</p>
+  </section>
+
+  <!-- GRAMMAR -->
+  <section id="grammar">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Will vs. Be Going To</h2></div>
+    <table class="gram">
+      <tr><th>Aspecto</th><th>Going to</th><th>Will</th></tr>
+      <tr>
+        <td><strong>Uso</strong></td>
+        <td>Acciones planeadas o con intención previa.</td>
+        <td>Decisiones espontáneas, promesas, ofertas o predicciones sin planeación.</td>
+      </tr>
+      <tr>
+        <td><strong>Certeza</strong></td>
+        <td>Mayor certeza; basado en evidencia o intención previa.</td>
+        <td>Menos certeza; usado para predicciones o suposiciones.</td>
+      </tr>
+      <tr>
+        <td><strong>Momento de decisión</strong></td>
+        <td>La decisión se toma antes de hablar.</td>
+        <td>La decisión se toma en el momento de hablar.</td>
+      </tr>
+      <tr>
+        <td><strong>Ejemplo</strong></td>
+        <td><span class="tag">PLAN</span> "I am going to start a new job next year."</td>
+        <td><span class="tag">SPONTANEOUS</span> "I think I will call her later."</td>
+      </tr>
+    </table>
+
+    <div class="card" style="margin-top:18px;">
+      <h3>Regla rápida para decidir</h3>
+      <p style="font-size:14.5px;color:#3a3a32;">
+        ¿Ya hay evidencia / boletos comprados / decisión tomada antes? → <strong>going to</strong>.<br>
+        ¿Es una promesa, oferta espontánea o predicción sin pruebas? → <strong>will</strong>.<br>
+        Nubes oscuras en el cielo (evidencia visible) → <em>"It's going to rain."</em><br>
+        Promesa al llegar → <em>"I will call you as soon as I arrive."</em>
+      </p>
+    </div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section id="practice">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Práctica rápida</h2></div>
+
+    <h3>A. Will o Going to</h3>
+    <div class="quiz-item"><span class="num">1.</span> I feel terrible. I think I <input class="blank-input" type="text" placeholder="...">(stay) home tonight.
+      <details class="answer"><summary>Ver respuesta</summary><p>will stay — decisión espontánea</p></details>
+    </div>
+    <div class="quiz-item"><span class="num">2.</span> She has already bought the ingredients, so she <input class="blank-input" type="text" placeholder="...">(bake) a cake tonight.
+      <details class="answer"><summary>Ver respuesta</summary><p>is going to bake — acción planeada</p></details>
+    </div>
+    <div class="quiz-item"><span class="num">3.</span> Look at those dark clouds! It <input class="blank-input" type="text" placeholder="..."> (rain) soon.
+      <details class="answer"><summary>Ver respuesta</summary><p>is going to rain — predicción con evidencia</p></details>
+    </div>
+    <div class="quiz-item"><span class="num">4.</span> I promise I <input class="blank-input" type="text" placeholder="..."> (call) you as soon as I arrive.
+      <details class="answer"><summary>Ver respuesta</summary><p>will call — promesa</p></details>
+    </div>
+    <div class="quiz-item"><span class="num">5.</span> My friends and I <input class="blank-input" type="text" placeholder="..."> (travel) to Italy next summer. We've already booked our tickets.
+      <details class="answer"><summary>Ver respuesta</summary><p>are going to travel — plan con evidencia (tickets ya comprados)</p></details>
+    </div>
+
+    <h3 style="margin-top:26px;">B. Vocabulario — completa</h3>
+    <div class="quiz-item"><span class="num">1.</span> Sarah updated her <input class="blank-input" type="text" placeholder="..."> before applying for a marketing position.
+      <details class="answer"><summary>Ver respuesta</summary><p>resume</p></details>
+    </div>
+    <div class="quiz-item"><span class="num">2.</span> During the <input class="blank-input" type="text" placeholder="...">, the hiring manager asked Michael about his work experience.
+      <details class="answer"><summary>Ver respuesta</summary><p>job interview</p></details>
+    </div>
+    <div class="quiz-item"><span class="num">3.</span> After completing his studies, David accepted a three-month <input class="blank-input" type="text" placeholder="..."> at a law firm.
+      <details class="answer"><summary>Ver respuesta</summary><p>internship</p></details>
+    </div>
+    <div class="quiz-item"><span class="num">4.</span> Since he works as a cashier, Kevin receives an hourly <input class="blank-input" type="text" placeholder="..."> instead of a fixed monthly payment.
+      <details class="answer"><summary>Ver respuesta</summary><p>wage</p></details>
+    </div>
+
+    <h3 style="margin-top:26px;">C. Escribe 2 oraciones originales</h3>
+    <div class="card">
+      <p style="font-size:14px;margin:0 0 8px;"><strong>Going to</strong> (plan): _____________________________</p>
+      <p style="font-size:14px;margin:0;"><strong>Will</strong> (espontáneo/promesa): _____________________________</p>
+    </div>
+  </section>
+
+  <!-- DISCUSSION -->
+  <section id="discuss">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Preguntas de discusión (prepara tu respuesta oral/escrita)</h2></div>
+    <ul class="discuss-list">
+      <li>What is the most important job in society? Why?</li>
+      <li>Which jobs will disappear in the future?</li>
+      <li>What skills are necessary for a good job?</li>
+    </ul>
+  </section>
+
+</div>
+
+<footer>10° English · Written Test I Period — repaso generado a partir de tu material de clase</footer>
+
+</body>
+</html>
